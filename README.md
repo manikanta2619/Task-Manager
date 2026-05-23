@@ -1,16 +1,53 @@
-# React + Vite
+# Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack task management application with React frontend and Express backend.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User authentication with JWT
+- Task management (create, read, update, delete)
+- Role-based access control
+- Admin user management
+- Real-time notifications with toast messages
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Backend
+```bash
+npm run dev        # Start development server
+npm start          # Start production server
+npm run seed       # Seed database with sample data
+```
 
-## Expanding the ESLint configuration
+### Frontend
+```bash
+npm run client     # Start Vite development server
+npm run client:build  # Build for production
+npm run client:preview # Preview production build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## API Endpoints
+
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `GET /api/tasks` - Get all tasks
+- `POST /api/tasks` - Create task
+- `PUT /api/tasks/:id` - Update task
+- `DELETE /api/tasks/:id` - Delete task
+- `GET /api/users` - Get all users (admin only)
+
+## Tech Stack
+
+**Frontend:**
+- React 18
+- React Router v6
+- Tailwind CSS
+- Axios
+- React Hot Toast
+
+**Backend:**
+- Express.js
+- MongoDB
+- Mongoose
+- JWT for authentication
+- bcryptjs for password hashing
